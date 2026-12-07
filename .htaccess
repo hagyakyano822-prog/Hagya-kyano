@@ -1,0 +1,64 @@
+# ============================================================================
+# CV HAGYA KYANO — Konfigurasi Apache untuk Hostinger Shared Hosting
+# Versi 2.1.0 (build hostinger-final)
+# ----------------------------------------------------------------------------
+# Berkas ini aman untuk diekstrak langsung di dalam public_html.
+# Semua aturan memakai pengaman <IfModule> agar tidak menimbulkan error
+# bila suatu modul Apache tidak tersedia di server Anda.
+# ============================================================================
+
+# ---------- Halaman utama ----------
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+
+# Matikan daftar isi direktori (keamanan)
+Options -Indexes
+
+# ---------- Halaman 404 ----------
+ErrorDocument 404 /404.html
+
+# ---------- Proteksi berkas sensitif ----------
+# Memblokir akses langsung dari browser ke: dotfile (.htaccess, .env, .git),
+# SQL, markdown, backup, log, skrip shell, dan server.js (bila suatu saat
+# berkas tersebut berada di public_html).
+<FilesMatch "(^\.|\.(env|sql|md|bak|log|ini|sh|json)$|(^|/)server\.js$)">
+  Require all denied
+</FilesMatch>
+
+# ---------- Header keamanan ----------
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# ---------- Cache aset statis ----------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/gif "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 365 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+
+# ---------- Redirect HTTPS ----------
+# AKTIFKAN HANYA SETELAH sertifikat SSL/HTTPS domain sudah aktif di Hostinger
+# (hPanel -> Keamanan -> SSL). Caranya: hapus tanda # pada 5 baris di bawah,
+# simpan, lalu muat ulang situs. Alternatif tanpa mengedit berkas ini:
+# gunakan tombol "Force HTTPS" di hPanel, atau ubah forceHTTPS: true pada
+# index.html (baris konfigurasi APP).
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} off
+#   RewriteCond %{HTTP:X-Forwarded-Proto} !https
+#   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>

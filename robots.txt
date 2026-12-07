@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Rute administrator berbasis hash (#/admin/...) tidak diindeks secara alami.
+# Halaman login & setup admin tidak untuk diindeks.
+Disallow: /*#/admin
+Disallow: /*#/login
+Disallow: /*#/setup
+
+# Sitemap (ganti dengan domain asli setelah domain aktif di Hostinger)
+Sitemap: https://www.NAMA-DOMAIN-ANDA.com/sitemap.xml

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================================
+     SITEMAP — Website CV HAGYA KYANO (build hostinger-final 2.1.0)
+     PENTING: ganti "https://www.NAMA-DOMAIN-ANDA.com/" dengan domain asli Anda
+     setelah domain aktif di Hostinger, lalu simpan kembali berkas ini.
+     Catatan teknis: navigasi situs ini memakai rute hash (#/profil, #/layanan,
+     dst.) yang tidak diindeks terpisah oleh mesin pencari — satu URL kanonik
+     pada beranda sudah mencakup seluruh konten halaman.
+     ============================================================================ -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.NAMA-DOMAIN-ANDA.com/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
